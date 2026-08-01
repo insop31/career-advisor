@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="text-center">
+        <h2 class="display-5">Welcome, {{ user_name }}!</h2>
+        <p class="lead text-muted">Your centralized hub for career and education planning.</p>
+
+        <hr class="my-4">
+    </div>
+
+    <div class="row justify-content-center g-3 mb-5">
+        
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">Get Guidance</h5>
+                    <p class="card-text">Answer questions about your aptitude and interests to receive AI-powered career paths.</p>
+                    <a href="{{ url_for('quiz.start_quiz') }}" class="btn btn-primary w-100 mt-2">
+                        Start Quiz Now &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-success">Update Profile</h5>
+                    <p class="card-text">Ensure your education, stream, and interests are up-to-date for the best advice.</p>
+                    <a href="{{ url_for('auth.profile_edit') if url_for('auth.profile_edit') else '#' }}" class="btn btn-success w-100 mt-2">
+                        Edit My Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-info">Explore Colleges</h5>
+                    <p class="card-text">Coming soon: Personalized college and course recommendations based on location and stream.</p>
+                    <button class="btn btn-info w-100 mt-2" disabled>
+                        Coming Soon
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <div class="text-center pt-3">
+        <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-danger btn-sm">
+            Logout
+        </a>
+    </div>
+</div>
+{% endblock %}

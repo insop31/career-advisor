@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <h1 class="display-3 mb-3">Welcome to the **Career & Education Advisor**!</h1>
+    
+    <p class="lead mb-4">
+        Unlock your potential. Our personalized, AI-powered guidance helps you discover the perfect career paths and educational programs based on your profile and aptitude.
+    </p>
+
+    <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg m-2 shadow-sm">
+        Login Now
+    </a>
+    <a href="{{ url_for('auth.register') }}" class="btn btn-success btn-lg m-2 shadow-sm">
+        Start Planning (Register)
+    </a>
+</div>
+
+<div class="container mt-5 pt-4">
+    <div class="row text-center">
+        <div class="col-md-4">
+            <h5 class="text-primary">Personalized Profiles</h5>
+            <p class="text-muted">Input your education, interests, and stream to fine-tune recommendations.</p>
+        </div>
+        <div class="col-md-4">
+            <h5 class="text-primary">Aptitude Quizzes</h5>
+            <p class="text-muted">Quickly assess your natural skills and leanings.</p>
+        </div>
+        <div class="col-md-4">
+            <h5 class="text-primary">AI-Powered Advice</h5>
+            <p class="text-muted">Get actionable suggestions for careers, majors, and skill development.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

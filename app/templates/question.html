@@ -1,0 +1,426 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* Deep navy base with vibrant accent gradient */
+    body {
+        background: linear-gradient(135deg, #0a1128, #001f54, #034078, #1282a2);
+        background-attachment: fixed;
+        color: #0d1b2a;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* Card styling */
+    .quiz-card {
+        max-width: 850px;
+        border-radius: 16px;
+        background: white;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-top: 6px solid #4f46e5; /* Indigo accent */
+    }
+    .quiz-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Section containers */
+    .question-section {
+        background: linear-gradient(135deg, #f3f6fb, #edf2fb);
+        border-left: 5px solid;
+        padding: 20px;
+        margin-bottom: 30px;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+    }
+    .question-section:hover {
+        box-shadow: 0 6px 18px rgba(79, 70, 229, 0.1);
+        transform: scale(1.01);
+    }
+
+    /* Colorful but cohesive section gradients */
+    .section-original { border-left-color: #00509d; background: linear-gradient(135deg, #e0f7fa, #f0f5ff); }
+    .section-aptitude { border-left-color: #4f46e5; background: linear-gradient(135deg, #ecebff, #f6f7ff); }
+    .section-logical { border-left-color: #1e6091; background: linear-gradient(135deg, #e3f2fd, #f5fbff); }
+    .section-interest { border-left-color: #ff7b54; background: linear-gradient(135deg, #fff2ed, #fff8f4); }
+
+    /* Headings with color transitions */
+    h2, h3 {
+        background: linear-gradient(to right, #001f3f, #4f46e5, #00b4d8, #ff7b54);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 700;
+    }
+
+    /* Buttons for radio choices */
+    .btn-outline-secondary {
+        border-color: #4f46e5;
+        color: #1e40af;
+        transition: all 0.3s ease;
+    }
+    .btn-outline-secondary:hover {
+        background: linear-gradient(to right, #1e40af, #4f46e5);
+        color: white;
+        border-color: #1e40af;
+    }
+    .btn-check:checked + .btn-outline-secondary {
+        background: linear-gradient(to right, #001f54, #4f46e5);
+        color: white !important;
+        border-color: #1e3a8a !important;
+        box-shadow: 0 0 10px rgba(79, 70, 229, 0.5);
+    }
+
+    /* Submit button */
+    .btn-submit-colorful {
+        background: linear-gradient(135deg, #001233, #4f46e5, #00b4d8, #ff7b54);
+        color: white;
+        border: none;
+        transition: all 0.3s ease;
+        border-radius: 10px;
+        box-shadow: 0 6px 15px rgba(79, 70, 229, 0.4);
+    }
+    .btn-submit-colorful:hover {
+        background: linear-gradient(135deg, #000d1a, #3b32c3, #0096c7, #ff6b35);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.6);
+    }
+
+    /* Labels and text colors */
+    .form-label {
+        color: #001f3f;
+        font-weight: 600;
+    }
+
+    .text-primary {
+        color: #001f3f !important;
+    }
+
+    .text-secondary {
+        color: #4f46e5 !important;
+    }
+
+    .lead.text-muted {
+        color: #4a6572 !important;
+    }
+
+    /* Smooth transitions */
+    input, select, button {
+        transition: all 0.2s ease-in-out;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 0.25rem rgba(79, 70, 229, 0.25);
+    }
+</style>
+
+
+
+<div class="card shadow p-4 mx-auto mt-5 quiz-card">
+    <h2 class="text-center mb-2 text-primary">Comprehensive Career & Interest Quiz</h2>
+    <p class="lead text-center text-muted border-bottom pb-3">Answer all 18 questions honestly to receive the most personalized career guidance.</p>
+    
+    <form method="POST" action="{{ url_for('quiz.start_quiz') }}">
+
+        <!-- Original Questions Section -->
+        <h3 class="mt-5 mb-3 text-secondary">1. General Drivers</h3>
+
+        <div class="question-section section-original">
+            <!-- Original Question 1: Text Input -->
+            <div class="mb-4">
+                <label for="question_1" class="form-label fw-bold">1. Which subject or area of study are you most naturally drawn to?</label>
+                <input type="text" class="form-control" id="question_1" name="question_1" 
+                       placeholder="e.g., Mathematics, History, Design, Biology" required>
+            </div>
+
+            <!-- Original Question 2: Radio Buttons -->
+            <div class="mb-4">
+                <p class="form-label fw-bold">2. What kind of work environment do you prefer?</p>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="question_2" id="q2_a" value="Collaborative/Team" required>
+                    <label class="form-check-label" for="q2_a">A large, collaborative team setting.</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="question_2" id="q2_b" value="Independent/Focused" required>
+                    <label class="form-check-label" for="q2_b">Working independently on complex problems.</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="question_2" id="q2_c" value="Dynamic/Public Facing" required>
+                    <label class="form-check-label" for="q2_c">A fast-paced, dynamic role with public interaction.</label>
+                </div>
+            </div>
+
+            <!-- Original Question 3: Select Dropdown -->
+            <div class="mb-4">
+                <label for="question_3" class="form-label fw-bold">3. What is most important to you in a career?</label>
+                <select class="form-select" id="question_3" name="question_3" required>
+                    <option value="" disabled selected>Select an option</option>
+                    <option value="Financial Success">High financial reward.</option>
+                    <option value="Creative Expression">Creative expression and innovation.</option>
+                    <option value="Helping Others">Making a positive social impact and helping others.</option>
+                    <option value="Intellectual Challenge">Intellectual challenge and continuous learning.</option>
+                </select>
+            </div>
+        </div>
+
+        
+        <!-- Aptitude Questions Section -->
+        <h3 class="mt-5 mb-3 text-secondary">2. Aptitude: Confidence & Skill</h3>
+        <p class="text-muted">Rate your confidence (1 = Low Confidence, 5 = High Confidence).</p>
+
+        <!-- Aptitude Q1 (Q4 Total) - Numerical -->
+        <div class="question-section section-aptitude">
+            <p class="form-label fw-bold">4. I am confident in reading and interpreting large tables of statistical data or financial reports.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+                <span class="text-danger small">1 (Low)</span>
+                <div class="btn-group" role="group">
+                    <input type="radio" class="btn-check" name="aptitude_q1" id="apt_q1_1" value="1" required><label class="btn btn-outline-secondary" for="apt_q1_1">1</label>
+                    <input type="radio" class="btn-check" name="aptitude_q1" id="apt_q1_2" value="2" required><label class="btn btn-outline-secondary" for="apt_q1_2">2</label>
+                    <input type="radio" class="btn-check" name="aptitude_q1" id="apt_q1_3" value="3" required><label class="btn btn-outline-secondary" for="apt_q1_3">3</label>
+                    <input type="radio" class="btn-check" name="aptitude_q1" id="apt_q1_4" value="4" required><label class="btn btn-outline-secondary" for="apt_q1_4">4</label>
+                    <input type="radio" class="btn-check" name="aptitude_q1" id="apt_q1_5" value="5" required><label class="btn btn-outline-secondary" for="apt_q1_5">5</label>
+                </div>
+                <span class="text-success small">5 (High)</span>
+            </div>
+        </div>
+
+        <!-- Aptitude Q2 (Q5 Total) - Verbal -->
+        <div class="question-section section-aptitude">
+            <p class="form-label fw-bold">5. I can quickly identify and correct errors (spelling, grammar, logic) in a long, complex document.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+                <span class="text-danger small">1 (Low)</span>
+                <div class="btn-group" role="group">
+                    <input type="radio" class="btn-check" name="aptitude_q2" id="apt_q2_1" value="1" required><label class="btn btn-outline-secondary" for="apt_q2_1">1</label>
+                    <input type="radio" class="btn-check" name="aptitude_q2" id="apt_q2_2" value="2" required><label class="btn btn-outline-secondary" for="apt_q2_2">2</label>
+                    <input type="radio" class="btn-check" name="aptitude_q2" id="apt_q2_3" value="3" required><label class="btn btn-outline-secondary" for="apt_q2_3">3</label>
+                    <input type="radio" class="btn-check" name="aptitude_q2" id="apt_q2_4" value="4" required><label class="btn btn-outline-secondary" for="apt_q2_4">4</label>
+                    <input type="radio" class="btn-check" name="aptitude_q2" id="apt_q2_5" value="5" required><label class="btn btn-outline-secondary" for="apt_q2_5">5</label>
+                </div>
+                <span class="text-success small">5 (High)</span>
+            </div>
+        </div>
+        
+        <!-- Aptitude Q3 (Q6 Total) - Spatial/Technical -->
+        <div class="question-section section-aptitude">
+            <p class="form-label fw-bold">6. I can easily visualize how parts fit together (e.g., mentally rotating 3D objects or following complex assembly instructions).</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+                <span class="text-danger small">1 (Low)</span>
+                <div class="btn-group" role="group">
+                    <input type="radio" class="btn-check" name="aptitude_q3" id="apt_q3_1" value="1" required><label class="btn btn-outline-secondary" for="apt_q3_1">1</label>
+                    <input type="radio" class="btn-check" name="aptitude_q3" id="apt_q3_2" value="2" required><label class="btn btn-outline-secondary" for="apt_q3_2">2</label>
+                    <input type="radio" class="btn-check" name="aptitude_q3" id="apt_q3_3" value="3" required><label class="btn btn-outline-secondary" for="apt_q3_3">3</label>
+                    <input type="radio" class="btn-check" name="aptitude_q3" id="apt_q3_4" value="4" required><label class="btn btn-outline-secondary" for="apt_q3_4">4</label>
+                    <input type="radio" class="btn-check" name="aptitude_q3" id="apt_q3_5" value="5" required><label class="btn btn-outline-secondary" for="apt_q3_5">5</label>
+                </div>
+                <span class="text-success small">5 (High)</span>
+            </div>
+        </div>
+
+        <!-- Aptitude Q4 (Q7 Total) - Planning/Organizational -->
+        <div class="question-section section-aptitude">
+            <p class="form-label fw-bold">7. I am highly effective at planning and managing resources (time, budget, materials) for a long-term project.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+                <span class="text-danger small">1 (Low)</span>
+                <div class="btn-group" role="group">
+                    <input type="radio" class="btn-check" name="aptitude_q4" id="apt_q4_1" value="1" required><label class="btn btn-outline-secondary" for="apt_q4_1">1</label>
+                    <input type="radio" class="btn-check" name="aptitude_q4" id="apt_q4_2" value="2" required><label class="btn btn-outline-secondary" for="apt_q4_2">2</label>
+                    <input type="radio" class="btn-check" name="aptitude_q4" id="apt_q4_3" value="3" required><label class="btn btn-outline-secondary" for="apt_q4_3">3</label>
+                    <input type="radio" class="btn-check" name="aptitude_q4" id="apt_q4_4" value="4" required><label class="btn btn-outline-secondary" for="apt_q4_4">4</label>
+                    <input type="radio" class="btn-check" name="aptitude_q4" id="apt_q4_5" value="5" required><label class="btn btn-outline-secondary" for="apt_q4_5">5</label>
+                </div>
+                <span class="text-success small">5 (High)</span>
+            </div>
+        </div>
+
+        <!-- Aptitude Q5 (Q8 Total) - Detail/Accuracy -->
+        <div class="question-section section-aptitude">
+            <p class="form-label fw-bold">8. I have a strong eye for detail and rarely overlook small inconsistencies or flaws in my work.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+                <span class="text-danger small">1 (Low)</span>
+                <div class="btn-group" role="group">
+                    <input type="radio" class="btn-check" name="aptitude_q5" id="apt_q5_1" value="1" required><label class="btn btn-outline-secondary" for="apt_q5_1">1</label>
+                    <input type="radio" class="btn-check" name="aptitude_q5" id="apt_q5_2" value="2" required><label class="btn btn-outline-secondary" for="apt_q5_2">2</label>
+                    <input type="radio" class="btn-check" name="aptitude_q5" id="apt_q5_3" value="3" required><label class="btn btn-outline-secondary" for="apt_q5_3">3</label>
+                    <input type="radio" class="btn-check" name="aptitude_q5" id="apt_q5_4" value="4" required><label class="btn btn-outline-secondary" for="apt_q5_4">4</label>
+                    <input type="radio" class="btn-check" name="aptitude_q5" id="apt_q5_5" value="5" required><label class="btn btn-outline-secondary" for="apt_q5_5">5</label>
+                </div>
+                <span class="text-success small">5 (High)</span>
+            </div>
+        </div>
+
+
+        <!-- Logical Reasoning Section -->
+        <h3 class="mt-5 mb-3 text-secondary">3. Logical Reasoning & Problem Solving</h3>
+        <p class="text-muted">Rate your agreement (1 = Strongly Disagree, 5 = Strongly Agree).</p>
+
+        <!-- Logical Q1 (Q9 Total) - Deductive -->
+        <div class="question-section section-logical">
+            <p class="form-label fw-bold">9. When solving an unexpected problem, I prefer to systematically break it down into smaller, defined parts before acting.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+                <span class="text-danger small">1 (Disagree)</span>
+                <div class="btn-group" role="group">
+                    <input type="radio" class="btn-check" name="logical_q1" id="log_q1_1" value="1" required><label class="btn btn-outline-secondary" for="log_q1_1">1</label>
+                    <input type="radio" class="btn-check" name="logical_q1" id="log_q1_2" value="2" required><label class="btn btn-outline-secondary" for="log_q1_2">2</label>
+                    <input type="radio" class="btn-check" name="logical_q1" id="log_q1_3" value="3" required><label class="btn btn-outline-secondary" for="log_q1_3">3</label>
+                    <input type="radio" class="btn-check" name="logical_q1" id="log_q1_4" value="4" required><label class="btn btn-outline-secondary" for="log_q1_4">4</label>
+                    <input type="radio" class="btn-check" name="logical_q1" id="log_q1_5" value="5" required><label class="btn btn-outline-secondary" for="log_q1_5">5</label>
+                </div>
+                <span class="text-success small">5 (Agree)</span>
+            </div>
+        </div>
+        
+        <!-- Logical Q2 (Q10 Total) - Inductive -->
+        <div class="question-section section-logical">
+            <p class="form-label fw-bold">10. I enjoy spotting non-obvious patterns and connections between seemingly unrelated pieces of information.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+                <span class="text-danger small">1 (Disagree)</span>
+                <div class="btn-group" role="group">
+                    <input type="radio" class="btn-check" name="logical_q2" id="log_q2_1" value="1" required><label class="btn btn-outline-secondary" for="log_q2_1">1</label>
+                    <input type="radio" class="btn-check" name="logical_q2" id="log_q2_2" value="2" required><label class="btn btn-outline-secondary" for="log_q2_2">2</label>
+                    <input type="radio" class="btn-check" name="logical_q2" id="log_q2_3" value="3" required><label class="btn btn-outline-secondary" for="log_q2_3">3</label>
+                    <input type="radio" class="btn-check" name="logical_q2" id="log_q2_4" value="4" required><label class="btn btn-outline-secondary" for="log_q2_4">4</label>
+                    <input type="radio" class="btn-check" name="logical_q2" id="log_q2_5" value="5" required><label class="btn btn-outline-secondary" for="log_q2_5">5</label>
+                </div>
+                <span class="text-success small">5 (Agree)</span>
+            </div>
+        </div>
+
+        <!-- Logical Q3 (Q11 Total) - Data Driven -->
+        <div class="question-section section-logical">
+            <p class="form-label fw-bold">11. I rely more on measurable, objective data and facts than on intuition when making a major decision.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+                <span class="text-danger small">1 (Disagree)</span>
+                <div class="btn-group" role="group">
+                    <input type="radio" class="btn-check" name="logical_q3" id="log_q3_1" value="1" required><label class="btn btn-outline-secondary" for="log_q3_1">1</label>
+                    <input type="radio" class="btn-check" name="logical_q3" id="log_q3_2" value="2" required><label class="btn btn-outline-secondary" for="log_q3_2">2</label>
+                    <input type="radio" class="btn-check" name="logical_q3" id="log_q3_3" value="3" required><label class="btn btn-outline-secondary" for="log_q3_3">3</label>
+                    <input type="radio" class="btn-check" name="logical_q3" id="log_q3_4" value="4" required><label class="btn btn-outline-secondary" for="log_q3_4">4</label>
+                    <input type="radio" class="btn-check" name="logical_q3" id="log_q3_5" value="5" required><label class="btn btn-outline-secondary" for="log_q3_5">5</label>
+                </div>
+                <span class="text-success small">5 (Agree)</span>
+            </div>
+        </div>
+        
+        <!-- Logical Q4 (Q12 Total) - Root Cause -->
+        <div class="question-section section-logical">
+            <p class="form-label fw-bold">12. If a task fails, my priority is to investigate and fix the root cause, not just apply a quick patch.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+                <span class="text-danger small">1 (Disagree)</span>
+                <div class="btn-group" role="group">
+                    <input type="radio" class="btn-check" name="logical_q4" id="log_q4_1" value="1" required><label class="btn btn-outline-secondary" for="log_q4_1">1</label>
+                    <input type="radio" class="btn-check" name="logical_q4" id="log_q4_2" value="2" required><label class="btn btn-outline-secondary" for="log_q4_2">2</label>
+                    <input type="radio" class="btn-check" name="logical_q4" id="log_q4_3" value="3" required><label class="btn btn-outline-secondary" for="log_q4_3">3</label>
+                    <input type="radio" class="btn-check" name="logical_q4" id="log_q4_4" value="4" required><label class="btn btn-outline-secondary" for="log_q4_4">4</label>
+                    <input type="radio" class="btn-check" name="logical_q4" id="log_q4_5" value="5" required><label class="btn btn-outline-secondary" for="log_q4_5">5</label>
+                </div>
+                <span class="text-success small">5 (Agree)</span>
+            </div>
+        </div>
+
+        <!-- Logical Q5 (Q13 Total) - Argument Analysis -->
+        <div class="question-section section-logical">
+            <p class="form-label fw-bold">13. I am comfortable constructing or analyzing complex arguments and drawing sound, necessary conclusions.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+                <span class="text-danger small">1 (Disagree)</span>
+                <div class="btn-group" role="group">
+                    <input type="radio" class="btn-check" name="logical_q5" id="log_q5_1" value="1" required><label class="btn btn-outline-secondary" for="log_q5_1">1</label>
+                    <input type="radio" class="btn-check" name="logical_q5" id="log_q5_2" value="2" required><label class="btn btn-outline-secondary" for="log_q5_2">2</label>
+                    <input type="radio" class="btn-check" name="logical_q5" id="log_q5_3" value="3" required><label class="btn btn-outline-secondary" for="log_q5_3">3</label>
+                    <input type="radio" class="btn-check" name="logical_q5" id="log_q5_4" value="4" required><label class="btn btn-outline-secondary" for="log_q5_4">4</label>
+                    <input type="radio" class="btn-check" name="logical_q5" id="log_q5_5" value="5" required><label class="btn btn-outline-secondary" for="log_q5_5">5</label>
+                </div>
+                <span class="text-success small">5 (Agree)</span>
+            </div>
+        </div>
+
+
+        <!-- Interest Questions Section -->
+        <h3 class="mt-5 mb-3 text-secondary">4. Interests & Preferences (RIASEC)</h3>
+        <p class="text-muted">Rate your interest (1 = Low Interest, 5 = High Interest).</p>
+
+        <!-- Interest Q1 (Q14 Total) - Realistic (R) -->
+        <div class="question-section section-interest">
+            <p class="form-label fw-bold">14. I am interested in jobs that involve operating equipment, working with my hands, or directly interacting with the physical environment (like carpentry or mechanics).</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+                <span class="text-danger small">1 (Low)</span>
+                <div class="btn-group" role="group">
+                    <input type="radio" class="btn-check" name="interest_q1" id="int_q1_1" value="1" required><label class="btn btn-outline-secondary" for="int_q1_1">1</label>
+                    <input type="radio" class="btn-check" name="interest_q1" id="int_q1_2" value="2" required><label class="btn btn-outline-secondary" for="int_q1_2">2</label>
+                    <input type="radio" class="btn-check" name="interest_q1" id="int_q1_3" value="3" required><label class="btn btn-outline-secondary" for="int_q1_3">3</label>
+                    <input type="radio" class="btn-check" name="interest_q1" id="int_q1_4" value="4" required><label class="btn btn-outline-secondary" for="int_q1_4">4</label>
+                    <input type="radio" class="btn-check" name="interest_q1" id="int_q1_5" value="5" required><label class="btn btn-outline-secondary" for="int_q1_5">5</label>
+                </div>
+                <span class="text-success small">5 (High)</span>
+            </div>
+        </div>
+
+        <!-- Interest Q2 (Q15 Total) - Investigative (I) -->
+        <div class="question-section section-interest">
+            <p class="form-label fw-bold">15. I am interested in conducting detailed research, scientific inquiry, or solving complex analytical puzzles (e.g., as a scientist or analyst).</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+                <span class="text-danger small">1 (Low)</span>
+                <div class="btn-group" role="group">
+                    <input type="radio" class="btn-check" name="interest_q2" id="int_q2_1" value="1" required><label class="btn btn-outline-secondary" for="int_q2_1">1</label>
+                    <input type="radio" class="btn-check" name="interest_q2" id="int_q2_2" value="2" required><label class="btn btn-outline-secondary" for="int_q2_2">2</label>
+                    <input type="radio" class="btn-check" name="interest_q2" id="int_q2_3" value="3" required><label class="btn btn-outline-secondary" for="int_q2_3">3</label>
+                    <input type="radio" class="btn-check" name="interest_q2" id="int_q2_4" value="4" required><label class="btn btn-outline-secondary" for="int_q2_4">4</label>
+                    <input type="radio" class="btn-check" name="interest_q2" id="int_q2_5" value="5" required><label class="btn btn-outline-secondary" for="int_q2_5">5</label>
+                </div>
+                <span class="text-success small">5 (High)</span>
+            </div>
+        </div>
+
+        <!-- Interest Q3 (Q16 Total) - Artistic (A) -->
+        <div class="question-section section-interest">
+            <p class="form-label fw-bold">16. I am interested in careers where I can use creative expression through design, writing, music, or performance.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+                <span class="text-danger small">1 (Low)</span>
+                <div class="btn-group" role="group">
+                    <input type="radio" class="btn-check" name="interest_q3" id="int_q3_1" value="1" required><label class="btn btn-outline-secondary" for="int_q3_1">1</label>
+                    <input type="radio" class="btn-check" name="interest_q3" id="int_q3_2" value="2" required><label class="btn btn-outline-secondary" for="int_q3_2">2</label>
+                    <input type="radio" class="btn-check" name="interest_q3" id="int_q3_3" value="3" required><label class="btn btn-outline-secondary" for="int_q3_3">3</label>
+                    <input type="radio" class="btn-check" name="interest_q3" id="int_q3_4" value="4" required><label class="btn btn-outline-secondary" for="int_q3_4">4</label>
+                    <input type="radio" class="btn-check" name="interest_q3" id="int_q3_5" value="5" required><label class="btn btn-outline-secondary" for="int_q3_5">5</label>
+                </div>
+                <span class="text-success small">5 (High)</span>
+            </div>
+        </div>
+
+        <!-- Interest Q4 (Q17 Total) - Social (S) -->
+        <div class="question-section section-interest">
+            <p class="form-label fw-bold">17. I am interested in roles focused on helping, counseling, teaching, or providing direct care to people.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+                <span class="text-danger small">1 (Low)</span>
+                <div class="btn-group" role="group">
+                    <input type="radio" class="btn-check" name="interest_q4" id="int_q4_1" value="1" required><label class="btn btn-outline-secondary" for="int_q4_1">1</label>
+                    <input type="radio" class="btn-check" name="interest_q4" id="int_q4_2" value="2" required><label class="btn btn-outline-secondary" for="int_q4_2">2</label>
+                    <input type="radio" class="btn-check" name="interest_q4" id="int_q4_3" value="3" required><label class="btn btn-outline-secondary" for="int_q4_3">3</label>
+                    <input type="radio" class="btn-check" name="interest_q4" id="int_q4_4" value="4" required><label class="btn btn-outline-secondary" for="int_q4_4">4</label>
+                    <input type="radio" class="btn-check" name="interest_q4" id="int_q4_5" value="5" required><label class="btn btn-outline-secondary" for="int_q4_5">5</label>
+                </div>
+                <span class="text-success small">5 (High)</span>
+            </div>
+        </div>
+
+        <!-- Interest Q5 (Q18 Total) - Enterprising/Conventional (E/C) -->
+        <div class="question-section section-interest">
+            <p class="form-label fw-bold">18. I am interested in business, leading a team, selling products, or taking charge of administrative/financial processes.</p>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+                <span class="text-danger small">1 (Low)</span>
+                <div class="btn-group" role="group">
+                    <input type="radio" class="btn-check" name="interest_q5" id="int_q5_1" value="1" required><label class="btn btn-outline-secondary" for="int_q5_1">1</label>
+                    <input type="radio" class="btn-check" name="interest_q5" id="int_q5_2" value="2" required><label class="btn btn-outline-secondary" for="int_q5_2">2</label>
+                    <input type="radio" class="btn-check" name="interest_q5" id="int_q5_3" value="3" required><label class="btn btn-outline-secondary" for="int_q5_3">3</label>
+                    <input type="radio" class="btn-check" name="interest_q5" id="int_q5_4" value="4" required><label class="btn btn-outline-secondary" for="int_q5_4">4</label>
+                    <input type="radio" class="btn-check" name="interest_q5" id="int_q5_5" value="5" required><label class="btn btn-outline-secondary" for="int_q5_5">5</label>
+                </div>
+                <span class="text-success small">5 (High)</span>
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-lg w-100 mt-5 btn-submit-colorful">
+            Submit Quiz & Get Personalized Career Advice
+        </button>
+    </form>
+</div>
+{% endblock %}

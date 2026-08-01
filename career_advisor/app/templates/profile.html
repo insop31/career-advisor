@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow p-4 mx-auto" style="max-width: 600px;">
+        <h2 class="mb-4 text-center text-primary">Your Career Profile</h2>
+        <p class="text-muted text-center">
+            This information is critical for our AI to provide the most accurate advice.
+        </p>
+
+        <form method="POST">
+            
+            <div class="mb-3">
+                <label for="educationInput" class="form-label">Highest Education Level Completed</label>
+                <input type="text" id="educationInput" class="form-control" name="education_level" 
+                       value="{{ profile.education_level or '' }}" placeholder="e.g., High School, Bachelor's Degree">
+            </div>
+
+            <div class="mb-3">
+                <label for="streamInput" class="form-label">Current Stream / Major</label>
+                <input type="text" id="streamInput" class="form-control" name="stream" 
+                       value="{{ profile.stream or '' }}" placeholder="e.g., Science (PCM), Commerce, Liberal Arts">
+            </div>
+
+            <div class="mb-3">
+                <label for="interestsInput" class="form-label">Interests (Comma Separated)</label>
+                <input type="text" id="interestsInput" class="form-control" name="interests" 
+                       value="{{ profile.interests or '' }}" placeholder="e.g., technology, creative writing, finance, public speaking">
+            </div>
+
+            <div class="mb-3">
+                <label for="locationInput" class="form-label">Preferred Location for Study/Work</label>
+                <input type="text" id="locationInput" class="form-control" name="location" 
+                       value="{{ profile.location or '' }}" placeholder="e.g., New York, Mumbai, Remote">
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 mt-3">
+                <i class="fas fa-save"></i> Save Profile
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.db
+.env
+.venv/
+venv/
+instance/
+flask_session/
+.mypy_cache/
+.pytest_cache/

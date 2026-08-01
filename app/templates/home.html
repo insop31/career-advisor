@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="tagline">Your Future Starts Here</div>
+            <h1>Discover Your <span>Perfect Career Path</span></h1>
+            <p>Get personalized guidance for your education and career journey.
+                Start with a smart AI-powered roadmap today.</p>
+            <div class="hero-buttons">
+                <a href="{{ url_for('auth.login') }}" class="btn btn-login shadow-sm">Login</a>
+                <a href="{{ url_for('auth.register') }}" class="btn btn-register shadow-sm">Register</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* 🌈 Unified Background Theme */
+    body {
+        background: linear-gradient(135deg, #0a1128, #001f54, #034078, #1282a2);
+        background-attachment: fixed;
+        font-family: 'Poppins', sans-serif;
+        color: #0d1b2a;
+    }
+
+    /* Registration Card */
+    .register-card {
+        max-width: 450px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.96);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        backdrop-filter: blur(6px);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-top: 5px solid #4f46e5; /* Indigo accent */
+        animation: fadeInUp 0.8s ease;
+    }
+
+    .register-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 45px rgba(79, 70, 229, 0.35);
+    }
+
+    /* Title Gradient */
+    h2 {
+        background: linear-gradient(to right, #001f3f, #4f46e5, #00b4d8, #ff7b54);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 700;
+    }
+
+    /* Inputs */
+    .form-control {
+        border: 1.5px solid #cfd9e6;
+        border-radius: 10px;
+        padding: 10px 14px;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 0.25rem rgba(79, 70, 229, 0.25);
+    }
+
+    /* Register Button */
+    .btn-register {
+        background: linear-gradient(135deg, #001233, #4f46e5, #00b4d8, #ff7b54);
+        border: none;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border-radius: 10px;
+        box-shadow: 0 6px 15px rgba(79, 70, 229, 0.4);
+    }
+
+    .btn-register:hover {
+        background: linear-gradient(135deg, #000d1a, #3b32c3, #0096c7, #ff6b35);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.6);
+    }
+
+    /* Text + Links */
+    p.text-muted {
+        color: #4a6572 !important;
+    }
+
+    a {
+        color: #4f46e5;
+        font-weight: 600;
+        transition: color 0.3s ease;
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: #ff7b54;
+        text-decoration: underline;
+    }
+
+    /* Animation */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="card shadow p-4 mx-auto mt-5 register-card">
+    <h2 class="mb-4 text-center">Create Your Account</h2>
+    <form method="POST">
+        
+        <div class="mb-3">
+            <label for="usernameInput" class="form-label">Username</label>
+            <input type="text" name="username" id="usernameInput" class="form-control" placeholder="Choose a username" required>
+        </div>
+        
+        <div class="mb-3">
+            <label for="emailInput" class="form-label">Email Address</label>
+            <input type="email" name="email" id="emailInput" class="form-control" placeholder="Enter your email" required>
+        </div>
+        
+        <div class="mb-3">
+            <label for="passwordInput" class="form-label">Password</label>
+            <input type="password" name="password" id="passwordInput" class="form-control" placeholder="Create a password" required>
+        </div>
+        
+        <button type="submit" class="btn btn-register w-100 mt-3">
+            <i class="fas fa-user-plus"></i> Register
+        </button>
+    </form>
+    
+    <div class="mt-3 text-center">
+        <p class="text-muted">Already have an account? 
+            <a href="{{ url_for('auth.login') }}">Log in here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

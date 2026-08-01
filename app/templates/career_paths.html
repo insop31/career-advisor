@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5">
+  <h2 class="text-center mb-5 fw-bold text-blue display-6">Explore Career Options After 10th</h2>
+
+  <div class="row g-4">
+    {% for stream, subfields in career_tree.items() %}
+    <div class="col-md-4">
+      <div class="card shadow-lg border-0 h-100 rounded-4 glass-card">
+        <div class="card-body text-center">
+          <h4 class="card-title fw-bold text-blue mb-4">{{ stream }}</h4>
+
+          {% for category, careers in subfields.items() %}
+          <h6 class="fw-semibold text-light">{{ category }}</h6>
+          <div class="d-flex flex-wrap justify-content-center gap-2 mt-2 mb-3">
+            {% for career in careers %}
+            <a href="{{ url_for('careers.career_detail', career_name=career) }}"
+              class="btn btn-outline-blue btn-sm rounded-pill px-3 py-2 career-btn">
+              {{ career }}
+            </a>
+            {% endfor %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+/* ---------------------------
+   GLOBAL THEME COLORS
+---------------------------- */
+body {
+  background: linear-gradient(135deg, #000814, #001d3d, #000000);
+  color: #f8f9fa;
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+}
+
+/* ---------------------------
+   TEXT & COLOR UTILITIES
+---------------------------- */
+.text-blue {
+  color: #5bc0f8 !important;
+}
+
+/* ---------------------------
+   CARD STYLING
+---------------------------- */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(91, 192, 248, 0.3);
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease-in-out;
+}
+.glass-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(91, 192, 248, 0.4);
+  border-color: #5bc0f8;
+}
+
+/* ---------------------------
+   BUTTONS
+---------------------------- */
+.btn-outline-blue {
+  border: 1px solid #5bc0f8;
+  color: #5bc0f8;
+  transition: all 0.3s;
+  font-weight: 500;
+}
+.btn-outline-blue:hover {
+  background-color: #5bc0f8;
+  color: #000814;
+  box-shadow: 0 0 12px rgba(91, 192, 248, 0.7);
+}
+
+/* ---------------------------
+   HEADING EFFECT
+---------------------------- */
+h2.text-blue {
+  text-shadow: 0 0 10px rgba(91, 192, 248, 0.5);
+  letter-spacing: 1px;
+}
+
+</style>
+{% endblock %}

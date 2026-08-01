@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow p-4 mx-auto mt-5" style="max-width: 700px;">
+    <h2 class="text-center mb-4 text-primary">Career & Interest Quiz</h2>
+    <p class="lead text-center text-muted">Please answer the following questions honestly to receive the best guidance.</p>
+    
+    <form method="POST" action="{{ url_for('quiz.start_quiz') }}">
+        
+        <div class="mb-4 p-3 border rounded">
+            <label for="question_1" class="form-label fw-bold">1. Which subject or area of study are you most naturally drawn to?</label>
+            <input type="text" class="form-control" id="question_1" name="question_1" 
+                   placeholder="e.g., Mathematics, History, Design, Biology" required>
+        </div>
+
+        <div class="mb-4 p-3 border rounded">
+            <p class="form-label fw-bold">2. What kind of work environment do you prefer?</p>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="question_2" id="q2_a" value="Collaborative/Team" required>
+                <label class="form-check-label" for="q2_a">A large, collaborative team setting.</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="question_2" id="q2_b" value="Independent/Focused" required>
+                <label class="form-check-label" for="q2_b">Working independently on complex problems.</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="question_2" id="q2_c" value="Dynamic/Public Facing" required>
+                <label class="form-check-label" for="q2_c">A fast-paced, dynamic role with public interaction.</label>
+            </div>
+        </div>
+
+        <div class="mb-4 p-3 border rounded">
+            <label for="question_3" class="form-label fw-bold">3. What is most important to you in a career?</label>
+            <select class="form-select" id="question_3" name="question_3" required>
+                <option value="" disabled selected>Select an option</option>
+                <option value="Financial Success">High financial reward.</option>
+                <option value="Creative Expression">Creative expression and innovation.</option>
+                <option value="Helping Others">Making a positive social impact and helping others.</option>
+                <option value="Intellectual Challenge">Intellectual challenge and continuous learning.</option>
+            </select>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-lg w-100 mt-4">
+            Submit Quiz & Get Advice
+        </button>
+    </form>
+</div>
+{% endblock %}

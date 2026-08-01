@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* 🌈 Elegant navy + vibrant accent gradient */
+    body {
+        background: linear-gradient(135deg, #0a1128, #001f54, #034078, #1282a2);
+        background-attachment: fixed;
+        font-family: 'Poppins', sans-serif;
+        color: #0d1b2a;
+    }
+
+    /* Card Styling */
+    .profile-card {
+        max-width: 600px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.96);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        backdrop-filter: blur(6px);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-top: 5px solid #4f46e5; /* Indigo accent */
+        animation: fadeInUp 0.8s ease;
+    }
+
+    .profile-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 40px rgba(79, 70, 229, 0.35);
+    }
+
+    /* Title gradient */
+    .text-primary {
+        background: linear-gradient(to right, #001f3f, #4f46e5, #00b4d8, #ff7b54);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 700;
+    }
+
+    /* Decorative underline */
+    h2.text-primary::after {
+        content: "";
+        display: block;
+        width: 70px;
+        height: 4px;
+        background: linear-gradient(to right, #4f46e5, #00b4d8, #ff7b54);
+        margin: 10px auto;
+        border-radius: 2px;
+    }
+
+    p.text-muted {
+        color: #4a6572 !important;
+    }
+
+    /* Labels */
+    .form-label {
+        font-weight: 600;
+        color: #003566;
+    }
+
+    /* Inputs */
+    .form-control {
+        border: 1.5px solid #cfd9e6;
+        border-radius: 10px;
+        padding: 10px 14px;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 0.25rem rgba(79, 70, 229, 0.25);
+    }
+
+    /* Save Button - vibrant gradient matching the new palette */
+    .btn-save-colorful {
+        background: linear-gradient(135deg, #001233, #4f46e5, #00b4d8, #ff7b54);
+        border: none;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border-radius: 10px;
+        box-shadow: 0 6px 15px rgba(79, 70, 229, 0.4);
+    }
+
+    .btn-save-colorful:hover {
+        background: linear-gradient(135deg, #000d1a, #3b32c3, #0096c7, #ff6b35);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.6);
+    }
+
+    /* Subtle fade-up animation */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="container py-5">
+    <div class="card shadow p-4 mx-auto profile-card">
+        <h2 class="mb-4 text-center text-primary">Your Career Profile</h2>
+        <p class="text-muted text-center border-bottom pb-3">
+            This information helps our AI provide the most accurate and personalized career guidance.
+        </p>
+
+        <form method="POST">
+            <div class="mb-3">
+                <label for="educationInput" class="form-label">Highest Education Level Completed</label>
+                <input type="text" id="educationInput" class="form-control" name="education_level" 
+                        value="{{ profile.education_level or '' }}" placeholder="e.g., High School, Bachelor's Degree">
+            </div>
+
+            <div class="mb-3">
+                <label for="streamInput" class="form-label">Current Stream / Major</label>
+                <input type="text" id="streamInput" class="form-control" name="stream" 
+                        value="{{ profile.stream or '' }}" placeholder="e.g., Science (PCM), Commerce, Liberal Arts">
+            </div>
+
+            <div class="mb-3">
+                <label for="interestsInput" class="form-label">Interests (Comma Separated)</label>
+                <input type="text" id="interestsInput" class="form-control" name="interests" 
+                        value="{{ profile.interests or '' }}" placeholder="e.g., technology, creative writing, finance, public speaking">
+            </div>
+
+            <div class="mb-3">
+                <label for="locationInput" class="form-label">Preferred Location for Study/Work</label>
+                <input type="text" id="locationInput" class="form-control" name="location" 
+                        value="{{ profile.location or '' }}" placeholder="e.g., New York, Mumbai, Remote">
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mt-3 btn-save-colorful">
+                <i class="fas fa-save"></i> Save Profile
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block content %}
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+    html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: 'Inter', sans-serif;
+        background-image: url('https://media.istockphoto.com/id/1757344400/photo/smiling-college-student-writing-during-a-class-at-the-university.jpg?s=612x612&w=0&k=20&c=_o2ZaJedvI0VfuH2rjGjMpYqXlBm_0BUv9Qxy2tHqK0=');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        color: #f3f4f6;
+    }
+
+    .overlay-container {
+        min-height: 100vh;
+        background-color: rgba(10, 25, 40, 0.85);
+        backdrop-filter: blur(10px) brightness(0.9);
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 4rem 1rem 3rem;
+        position: relative;
+        z-index: 10;
+    }
+
+    .action-card {
+        background-color: rgba(25, 35, 50, 0.95);
+        transition: all 0.3s ease-in-out;
+    }
+    .action-card:hover {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(99, 102, 241, 0.6);
+        border-color: #6366f1;
+    }
+</style>
+
+<div class="overlay-container">
+    <div class="w-full max-w-6xl">
+
+        <!-- Header -->
+        <div class="text-center mb-16">
+            <h2 class="text-6xl font-extrabold tracking-tight text-white sm:text-7xl">
+                Hello, <span class="text-indigo-400">{{ user_name }}!</span> ✨
+            </h2>
+            <p class="mt-4 text-xl text-gray-300 max-w-3xl mx-auto font-light">
+                Your personalized launchpad for career and education planning. Let's make your next move count.
+            </p>
+            <div class="mt-10 mx-auto h-1 w-32 bg-indigo-500 rounded-full shadow-lg"></div>
+        </div>
+
+        <!-- Action Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <!-- Career Guidance Card -->
+            <div class="action-card rounded-2xl shadow-xl overflow-hidden transform transition-all duration-500 hover:scale-[1.03] border border-transparent hover:border-indigo-500">
+                <div class="p-10 text-center">
+                    <div class="flex items-center mb-6">
+                        <svg class="w-10 h-10 text-indigo-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M9.663 17h4.673M12 21h.01M17 17H7a2 2 0 01-2-2V5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2z"/>
+                        </svg>
+                        <h3 class="ml-4 text-3xl font-bold text-indigo-400 tracking-wide">Career Guidance</h3>
+                    </div>
+                    <p class="text-lg text-gray-400 mt-4 mb-10 leading-relaxed">
+                        Take our short aptitude and interest quiz to receive <b>career suggestions</b> as well as personalized routes tailored just for you  .
+                    </p>
+                    <a href="{{ url_for('quiz.start_quiz') }}"
+                       class="block text-center px-8 py-4 bg-indigo-600 text-white font-extrabold rounded-xl text-lg shadow-2xl shadow-indigo-700/50 hover:bg-indigo-500 transition-colors duration-300 transform hover:scale-[1.01] focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-70">
+                        Start Quiz Now &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- Personal Profile Card -->
+            <div class="action-card rounded-2xl shadow-xl overflow-hidden transform transition-all duration-500 hover:scale-[1.03] border border-transparent hover:border-teal-500">
+                <div class="p-10 text-center">
+                    <div class="flex items-center mb-6">
+                       
+<svg class="w-10 h-10 text-teal-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37a1.724 1.724 0 002.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37a1.724 1.724 0 002.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+
+                        <h3 class="ml-4 text-3xl font-bold text-teal-400 tracking-wide">Personal Profile</h3>
+                    </div>
+                    <p class="text-lg text-gray-400 mt-4 mb-10 leading-relaxed">
+                        Keep your academic and career details updated for <b>personalized guidance</b> and smarter recommendations using our quiz.            
+                    </p>
+                    <a href="{{ url_for('auth.profile_edit') }}"
+                       class="block text-center px-8 py-4 bg-teal-600 text-white font-extrabold rounded-xl text-lg shadow-2xl shadow-teal-700/50 hover:bg-teal-500 transition-colors duration-300 transform hover:scale-[1.01] focus:outline-none focus:ring-4 focus:ring-teal-500 focus:ring-opacity-70">
+                        Edit My Profile
+                    </a>
+                </div>
+            </div>
+
+            <!-- 🔹 Career Paths After 10th Card (NEW) -->
+            <div class="action-card rounded-2xl shadow-xl overflow-hidden transform transition-all duration-500 hover:scale-[1.03] border border-transparent hover:border-yellow-600">
+                <div class="p-10 text-center">
+                    <div class="flex items-center mb-6">
+                                                <svg class="w-10 h-10 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"></circle><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 8a3 3 0 00-6 0v1a3 3 0 006 0z" /></svg>
+
+                        <h3 class="ml-4 text-3xl font-bold text-yellow-400 tracking-wide">Explore Courses</h3>
+                    </div>
+                    <p class="text-lg text-gray-400 mt-4 mb-10 leading-relaxed">
+                       Don't wish to take the quiz and still want to see all possible courses/degrees after 10th, 12th or even graduation? Go onto our Explore feature!
+                    </p>
+                    <a href="{{ url_for('careers.show_career_paths') }}"
+                       class="block text-center px-8 py-4 bg-yellow-600 text-white font-extrabold rounded-xl text-lg shadow-2xl shadow-yellow-700/50 hover:bg-yellow-500 transition-colors duration-300 transform hover:scale-[1.01] focus:outline-none focus:ring-4 focus:ring-purple-500 focus:ring-opacity-70">
+                        Explore Career Options 
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Logout -->
+        <div class="text-center pt-24">
+            <a href="{{ url_for('auth.logout') }}"
+               class="inline-block px-8 py-3 text-gray-400 border border-gray-600 rounded-full hover:text-red-400 hover:border-red-400 transition-colors duration-300 font-medium">
+                Secure Logout
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
